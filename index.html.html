@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مهمة الإنقاذ – الأعداد الصحيحة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1E1022;--a:#00F5D4;--c:#FF5376;--t:#E0D6F6;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+body{margin:0;background:radial-gradient(circle at 85% -5%,rgba(0,245,212,.14),transparent 45%),radial-gradient(circle at 0 100%,rgba(255,83,118,.13),transparent 45%),var(--bg);background-attachment:fixed;color:var(--t);font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.7}
+.w{max-width:640px;margin:0 auto;padding:16px}
+.hero{border:2px solid var(--a);border-radius:22px;padding:20px 16px;text-align:center;box-shadow:0 0 24px rgba(0,245,212,.3),inset 0 0 24px rgba(0,245,212,.08)}
+.hero h1{margin:0;font-size:1.8rem;font-weight:900;color:var(--a);text-shadow:0 0 14px rgba(0,245,212,.6)}
+.hero p{margin:4px 0 0;font-weight:700}
+.sub{border:2px solid var(--c);color:var(--c);display:inline-block;border-radius:12px;padding:2px 14px;margin:12px 0;font-weight:700;box-shadow:0 0 12px rgba(255,83,118,.35)}
+.credit{opacity:.75;font-size:.85rem;text-align:center}
+.card{background:rgba(224,214,246,.07);border-radius:18px;padding:16px;margin:12px 0;border:1px solid rgba(224,214,246,.18)}
+h2{margin:0 0 8px;font-size:1.15rem;color:var(--a)}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rule{background:rgba(224,214,246,.08);border-radius:12px;padding:10px;font-size:.9rem}
+.rule b{display:block;color:var(--c)}
+button{font-family:inherit;font-size:1rem;font-weight:700;border:0;border-radius:12px;padding:12px 16px;cursor:pointer;background:var(--a);color:var(--bg);width:100%;transition:transform .15s,box-shadow .15s}
+button:active{transform:scale(.97)}
+button.go{font-size:1.15rem;padding:16px;box-shadow:0 0 20px rgba(0,245,212,.5)}
+button.o{background:rgba(224,214,246,.08);color:var(--t);border:2px solid rgba(224,214,246,.3);margin:6px 0;text-align:right}
+button.o:not(:disabled):hover{border-color:var(--a)}
+button.o.ok{background:var(--a);color:var(--bg);border-color:var(--a)}
+button.o.no{background:var(--c);color:var(--bg);border-color:var(--c)}
+button:disabled{cursor:default}
+button:focus-visible,input:focus{outline:3px solid var(--a);outline-offset:2px}
+.teams{display:flex;gap:8px}.teams button{padding:10px 4px;background:rgba(224,214,246,.08);color:var(--t);border:2px solid transparent}
+.teams button.sel{border-color:var(--a);color:var(--a)}
+.bar{display:flex;justify-content:space-between;font-weight:700;font-size:.9rem}
+.prog{height:8px;background:rgba(224,214,246,.18);border-radius:8px;margin:8px 0;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--a);width:0;transition:width .3s}
+.q{font-size:1.2rem;font-weight:700;margin:8px 0}
+.n{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.fb{min-height:1.6em;font-weight:700;margin:8px 0}
+.svgw{overflow-x:auto}
+svg text{fill:var(--t);font-family:inherit}
+.badge{font-size:4rem;text-align:center}
+.sc{display:flex;gap:8px;text-align:center}.sc div{flex:1;background:rgba(224,214,246,.08);border-radius:12px;padding:8px;font-size:.85rem}
+.sc b{display:block;font-size:1.3rem;color:var(--a)}
+.hide{display:none}
+input{font-family:inherit;font-size:1rem;width:100%;padding:12px;border-radius:12px;border:2px solid rgba(224,214,246,.3);background:rgba(224,214,246,.08);color:var(--t);margin:6px 0}
+label{font-weight:700;font-size:.9rem}
+.err{color:var(--c);font-weight:700;min-height:1.6em;margin:6px 0}
+.row{display:flex;gap:12px;align-items:stretch}
+.sea{position:relative;flex:0 0 92px;height:176px;border-radius:14px;border:2px solid var(--a);background:linear-gradient(var(--bg),rgba(0,245,212,.2));overflow:hidden;direction:ltr;box-shadow:0 0 14px rgba(0,245,212,.3)}
+.sea:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--a)}
+.sub{position:absolute;left:22px;transition:top .9s ease}
+.tk{position:absolute;right:4px;font-size:.62rem;opacity:.8}
+.ms{flex:1;display:flex;flex-direction:column;justify-content:space-around}
+.m{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700}
+.m span{flex:0 0 64px}.m .tr{flex:1;height:10px;border-radius:10px;background:rgba(224,214,246,.15);overflow:hidden}
+.m i{display:block;height:100%;background:var(--a);transition:width .5s}
+.m.lo i{background:var(--c)}.m.lo b{color:var(--c)}
+.alert{border-inline-start:4px solid var(--c);background:rgba(255,83,118,.1);border-radius:12px;padding:10px 12px;margin:12px 0}
+.alert b{color:var(--c)}
+.out{background:rgba(0,245,212,.08);border:1px dashed var(--a);border-radius:12px;padding:10px;margin:10px 0;font-weight:700}
+.good{color:var(--a)}.bad{color:var(--c)}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="hero"><h1>سيناريو التلعيب</h1><p>الأعداد الصحيحة – الصف الأول الإعدادي</p></div>
+<div style="text-align:center"><span class="sub">🚨 أربع أزمات · أربع ألعاب</span></div>
+<div class="credit">إعداد: يوسف السيد أبو الحمد · تحت إشراف: د/ مها حمدي</div>
+
+<div id="gate" class="hide"><div class="card"><h2>سجّل بياناتك قبل ما تبدأ</h2>
+<label for="sn">الاسم</label><input id="sn" type="text" autocomplete="off" placeholder="اكتب اسمك">
+<label for="sk">رقم الجلوس</label><input id="sk" type="text" inputmode="numeric" autocomplete="off" placeholder="اكتب رقم جلوسك">
+<div class="err" id="ge"></div>
+<button onclick="enter()">ادخل المهمة</button></div></div>
+
+<div id="home">
+<div class="card"><h2>🚨 غرفة الأزمات</h2>
+<p style="margin:0 0 10px">٤ مستويات، كل مستوى لعبة مختلفة. لازم تفوز بالمستوى عشان تفتح اللي بعده، والنهاية عند 💎 الألماسي.</p>
+<button class="o" id="L0" onclick="go(0)">🥉 المستوى ١ · إنقاذ الغواصة</button>
+<button class="o" id="L1" onclick="go(1)">🥈 المستوى ٢ · أزمة البنك</button>
+<button class="o" id="L2" onclick="go(2)">🥇 المستوى ٣ · مختبر الحرارة</button>
+<button class="o" id="L3" onclick="go(3)">💎 المستوى ٤ · فك الخزنة</button></div>
+<div class="card"><h2>قواعد اللعبة</h2>
+<div class="rules">
+<div class="rule"><b>🎯 القرارات</b>كل قرار له نتيجة فورية على المؤشرات</div>
+<div class="rule"><b>🧮 الحساب</b>الجمع الصح بيكسّبك نقط إضافية</div>
+<div class="rule"><b>👥 المنافسة</b>فرق تتنافس + تحدٍّ فردي</div>
+<div class="rule"><b>🔓 الفتح</b>لازم تفوز بالمستوى عشان تفتح اللي بعده</div>
+</div></div>
+<div class="card"><h2>اختار فريقك</h2>
+<div class="teams" id="teams"></div>
+<div class="sc" id="board" style="margin-top:12px"></div></div>
+</div>
+
+<div id="sim" class="hide"><div class="card">
+<div class="bar"><span id="rd"></span><span id="sp"></span></div>
+<div class="row" style="margin-top:10px">
+<div class="sea"><div class="sub" id="sub"><svg viewBox="0 0 60 26" width="48"><ellipse cx="28" cy="16" rx="24" ry="9" fill="#00F5D4"/><rect x="22" y="3" width="12" height="8" rx="3" fill="#00F5D4"/><rect x="27" y="0" width="2" height="4" fill="#E0D6F6"/><circle cx="20" cy="16" r="2.5" fill="#1E1022"/><circle cx="29" cy="16" r="2.5" fill="#1E1022"/><circle cx="38" cy="16" r="2.5" fill="#1E1022"/><path d="M52 16l7-6v12z" fill="#FF5376"/></svg></div>
+<span class="tk" style="top:0">0</span><span class="tk" style="top:23%">−10</span><span class="tk" style="top:43%">−20</span><span class="tk" style="top:62%">−30</span><span class="tk" style="top:82%">−40</span></div>
+<div class="ms" id="ms"></div></div>
+<div id="sx"></div><div id="sa"></div><div id="sf"></div>
+<button id="sb" class="hide" onclick="sNext()"></button>
+<button class="o" style="text-align:center" onclick="home()">الرئيسية</button>
+</div></div>
+
+<div id="gx" class="hide"><div class="card"><div class="bar"><span id="gt"></span><span id="gp"></span></div><div id="gb"></div><button class="o" style="text-align:center" onclick="home()">الرئيسية</button></div></div>
+<div id="game" class="hide"><div class="card">
+<div class="bar"><span id="lt"></span><span id="pt"></span></div>
+<div class="prog"><i id="pr"></i></div>
+<div class="q" id="q"></div>
+<div class="svgw" id="nl"></div>
+<div id="opts"></div>
+<div class="fb" id="fb"></div>
+<button id="nx" class="hide" onclick="next()">التالي</button>
+</div></div>
+
+<div id="res" class="hide"><div class="card">
+<div class="badge" id="rb"></div>
+<h2 id="rt" style="text-align:center"></h2>
+<p id="rm" style="text-align:center"></p>
+<button id="rn" onclick="after()"></button>
+<button class="o" style="text-align:center" onclick="home()">الرئيسية</button>
+</div></div>
+</div>
+
+<script>
+var M='\u2212';
+function m(s){return '<span class="n">'+s.replace(/-/g,M)+'</span>'}
+var TF=['صح','خطأ'];
+var L=[
+{n:'المستوى ١ · صح أو خطأ',b:'🥉',bn:'الشارة البرونزية',q:[
+{t:'عند جمع عددين سالبين يكون الناتج دائماً موجباً.',o:TF,a:'خطأ'},
+{t:'حاصل جمع أي عدد صحيح ومعكوسه الجمعي يساوي صفراً.',o:TF,a:'صح'},
+{t:'الأعداد الموجبة تقع على يمين الصفر على خط الأعداد.',o:TF,a:'صح'},
+{t:'تغيير ترتيب العددين لا يغيّر المجموع.',o:TF,a:'صح'},
+{t:m('(-2) + (-4) = 6'),o:TF,a:'خطأ'}]},
+{n:'المستوى ٢ · اختيار من متعدد',b:'🥈',bn:'الشارة الفضية',q:[
+{t:'ما ناتج '+m('(-6) + (-9)')+'؟',o:['-3','-15','15'],a:'-15'},
+{t:'ما ناتج '+m('(-12) + (+4)')+'؟',o:['-8','8','-16'],a:'-8'},
+{t:'ما ناتج '+m('(-5) + (-8)')+'؟',o:['-13','13','-3'],a:'-13'},
+{t:'ما ناتج '+m('(-5) + (+8)')+'؟',o:['3','-3','13'],a:'3'},
+{t:'ما ناتج '+m('(-9) + 9')+'؟',o:['0','-18','18'],a:'0'}]},
+{n:'المستوى ٣ · مسائل على خط الأعداد',b:'🥇',bn:'الشارة الذهبية',q:[
+{t:'كانت درجة الحرارة '+m('-3')+' ثم ارتفعت 5 درجات. كم أصبحت؟',o:['-8','2','8'],a:'2',s:-3,d:5},
+{t:'غواص عند عمق '+m('-10')+' متر صعد 4 أمتار. فأين أصبح؟',o:['-14','-6','6'],a:'-6',s:-10,d:4},
+{t:'أكمل: '+m('(-7) + (-2) = ؟'),o:['-5','-9','9'],a:'-9',s:-7,d:-2},
+{t:'أكمل: '+m('(-8) + 8 = ؟'),o:['-16','0','16'],a:'0',s:-8,d:8},
+{t:'درجة الحرارة 2 ثم انخفضت 6 درجات. كم أصبحت؟',o:['-8','-4','4'],a:'-4',s:2,d:-6}]}
+];
+// مهمة الإنقاذ: [نص القرار, تغيّر العمق, طاقة, طاقم, أكسجين, النتيجة]
+var RA=[
+{t:'💧 تسريب في غرفة المحركات',x:'المياه بتدخل والضغط بيزيد. لازم تتصرف فوراً!',c:[
+['شغّل مضخات الطوارئ',6,-15,0,-8,'المضخات سيطرت على التسريب بهدوء.'],
+['صعود طوارئ بأقصى قوة',12,-30,-20,-5,'طلعت بسرعة، بس الضغط المفاجئ أجهد الطاقم.'],
+['تجاهل وراقب الموقف',-5,0,-15,-10,'التسريب زاد والغواصة ثقلت وغطست.']]},
+{t:'⚡ انقطاع الكهرباء',x:'الأنوار وقعت والأجهزة بتشتغل بالطاقة الاحتياطية.',c:[
+['حوّل للبطارية الاحتياطية',5,-10,0,-7,'رجعت الأنظمة الأساسية تشتغل.'],
+['أعد تشغيل المحرك الرئيسي',9,-25,-5,-9,'المحرك اشتغل بقوة لكن استهلك طاقة كتير.'],
+['أسقط الأوزان الزائدة',10,-5,-10,-6,'الغواصة خفّت وطلعت، والطاقم اتخضّ شوية.']]},
+{t:'🌊 تيار بحري قوي',x:'تيار تحت الماء بيسحبك لقاع البحر.',c:[
+['اضبط الزعانف لزاوية الصعود',7,-15,0,-8,'استغلّيت التيار وطلعت بذكاء.'],
+['قاوم التيار بالمحركات',3,-30,-5,-9,'قاومت بس الطاقة نزلت جداً.'],
+['سيب الغواصة تنجرف',-8,0,-10,-12,'التيار رمى الغواصة لعمق أكبر.']]},
+{t:'🫁 إنذار نقص الأكسجين',x:'مؤشر الأكسجين أحمر والطاقم بدأ يتنفس بصعوبة.',c:[
+['شغّل مولّد الأكسجين',0,-10,15,10,'الأكسجين رجع والطاقم اتطمّن، بس لسه في نفس العمق.'],
+['صعود سريع نحو السطح',10,-20,-15,-6,'طلعت بسرعة على حساب راحة الطاقم.'],
+['قلّل الاستهلاك واستنى',-3,5,-5,-8,'الوقت بيجري والغواصة هبطت شوية.']]},
+{t:'🌀 عاصفة فوق السطح',x:'قرّبت من السطح لكن الأمواج عالية جداً.',c:[
+['اصعد تدريجياً مع توازن ثابت',8,-12,5,-8,'صعود هادي ومحسوب.'],
+['اندفاع أخير للسطح',14,-35,-20,-4,'اندفعت بكل طاقتك، والطاقم اتهز جامد.'],
+['استنى العاصفة تهدى',-4,0,0,-12,'العاصفة طوّلت وضيّعت وقت وأكسجين.']]}
+];
+var T=['الفريق ١','الفريق ٢','الفريق ٣'],team=0,tp=[0,0,0],lv=0,i=0,ok=0,pts=0,done=[false,false,false],ans=false,mode='q',S={};
+function $(x){return document.getElementById(x)}
+function show(x){['gate','home','sim','gx','game','res'].forEach(function(k){$(k).classList.toggle('hide',k!==x)})}
+function board(){$('teams').innerHTML=T.map(function(t,k){return '<button class="'+(k==team?'sel':'')+'" onclick="team='+k+';board()">'+t+'</button>'}).join('');
+$('board').innerHTML=T.map(function(t,k){return '<div>'+t+'<b>'+tp[k]+'</b></div>'}).join('');
+for(var k=1;k<4;k++){var e=$('L'+k);e.disabled=!won[k-1];e.style.opacity=won[k-1]?1:.5}}
+function home(){stopT();board();show('home');window.scrollTo(0,0)}
+function start(l){mode='q';lv=l;i=0;ok=0;pts=0;show('game');draw()}
+function sh(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function line(q,rev){var s=-12,e=4,W=340,x=function(v){return 20+(v-s)*(W-40)/(e-s)},h='<svg viewBox="0 0 '+W+' 80" width="100%" style="direction:ltr;min-width:300px"><line x1="14" x2="'+(W-14)+'" y1="44" y2="44" stroke="#E0D6F6" stroke-width="2"/>';
+for(var v=s;v<=e;v++){h+='<line x1="'+x(v)+'" x2="'+x(v)+'" y1="39" y2="49" stroke="#E0D6F6"/>';if(v%2==0)h+='<text x="'+x(v)+'" y="66" font-size="10" text-anchor="middle">'+String(v).replace('-',M)+'</text>'}
+h+='<circle cx="'+x(q.s)+'" cy="44" r="5" fill="#00F5D4"/>';
+if(rev){var f=x(q.s),t=x(q.s+q.d),c=q.d>0?'#00F5D4':'#FF5376';h+='<path d="M'+f+' 40 Q'+(f+t)/2+' 8 '+t+' 40" fill="none" stroke="'+c+'" stroke-width="3"/><circle cx="'+t+'" cy="44" r="5" fill="'+c+'"/>'}
+return h+'</svg>'}
+function draw(){var Q=L[lv].q[i];ans=false;$('lt').textContent=L[lv].n;$('pt').textContent='⭐ '+pts;$('pr').style.width=(i/5*100)+'%';
+$('q').innerHTML=Q.t;$('nl').innerHTML=Q.s!==undefined?line(Q,false):'';$('fb').textContent='';$('nx').classList.add('hide');
+$('opts').innerHTML='';sh(Q.o).forEach(function(o){var b=document.createElement('button');b.className='o';b.innerHTML=L[lv].q[i].o===TF?o:'<span class="n">'+o.replace('-',M)+'</span>';b.onclick=function(){pick(b,o)};$('opts').appendChild(b)})}
+function pick(b,o){if(ans)return;ans=true;var Q=L[lv].q[i],r=o===Q.a;
+Array.prototype.forEach.call($('opts').children,function(c){c.disabled=true});
+b.classList.add(r?'ok':'no');
+if(!r){Array.prototype.forEach.call($('opts').children,function(c){if(c.textContent.replace(M,'-')===Q.a)c.classList.add('ok')})}
+if(r){ok++;pts+=10;$('fb').textContent='✅ برافو! +10 نقاط'}else $('fb').textContent='❌ مش دقيقة، راجع الحل وكمّل';
+if(Q.s!==undefined)$('nl').innerHTML=line(Q,true);
+$('pt').textContent='⭐ '+pts;$('nx').textContent=i==4?'النتيجة':'التالي';$('nx').classList.remove('hide')}
+function next(){i++;if(i>4)finish();else draw()}
+var stu={name:'',seat:''};
+function enter(){var n=$('sn').value.trim().replace(/\s+/g,' '),k=$('sk').value.trim().replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632});
+if(n.length<3){$('ge').textContent='⚠️ لازم تكتب اسمك الأول';return}
+if(!/^\d+$/.test(k)){$('ge').textContent='⚠️ لازم تكتب رقم الجلوس (أرقام بس)';return}
+stu.name=n;stu.seat=k;$('ge').textContent='';home()}
+var pass=false,won=[false,false,false,false],lp=[0,0,0,0],cl=0,RS,SUB,TI,G={},V={},
+LB=[['🫁','أكسجين','🔋','طاقة','❤️','الطاقم','📏 العمق','م'],['⏱','الوقت','💰','سيولة','😊','الثقة','🏦 الرصيد','م.ج']],
+LY=[['سلامة الطاقم وصلت للصفر.','الطاقة خلصت والغواصة وقفت.','الأكسجين خلص قبل ما توصل.','المواقف خلصت والغواصة لسه تحت السطح.'],['ثقة العملاء انهارت.','السيولة خلصت والبنك وقف.','الوقت خلص والعملاء سحبوا فلوسهم.','المواقف خلصت والبنك لسه مديون.']];
+function finish(){pass=ok>=4;tp[team]+=pts;show('res');var l=L[lv];
+$('rb').textContent=pass?l.b:'🔁';
+$('rt').textContent=pass?'مبروك! خدت '+l.bn:'قرّبت جداً!';
+$('rm').textContent=stu.name+' (رقم جلوس '+stu.seat+') · جاوبت '+ok+' من 5 ('+(ok*20)+'٪) · '+pts+' نقطة لـ'+T[team]+'. '+(pass?(lv<2?'عدّيت الـ٨٠٪ وفتحت المستوى التالي.':'خلّصت كل المستويات!'):'محتاج ٨٠٪ على الأقل عشان تترقّى. جرّب تاني.');
+if(pass)done[lv]=true;
+$('rn').textContent=pass?(lv<2?'المستوى التالي':'الرئيسية'):'إعادة المحاولة'}
+function after(){if(mode=='sim'){var w=S.end&&S.end.w;if(w&&cl==3)home();else go(w?cl+1:cl)}else if(pass){if(lv<2)start(lv+1);else home()}else start(lv)}
+
+/* ===== مهمة الإنقاذ ===== */
+function f(v){return v<0?'('+v+')':'(+'+v+')'}
+function dl(ic,v){return v?'<span class="'+(v<0?'bad':'good')+'">'+ic+' <span class="n">'+(v>0?'+':'')+String(v).replace('-',M)+'</span></span>':''}
+function simStart(l){if(l===undefined)l=cl;cl=l;RS=bd(l?RB:RA);if(!SUB)SUB=$('sub').innerHTML;$('sub').innerHTML=l?'<span style="font-size:2rem">💰</span>':SUB;mode='sim';S={r:0,d:-(28+Math.floor(Math.random()*5)),o:60,e:100,c:100,sc:0,end:null};RS[0].x=RS[0].x.replace('٣٠',-S.d);show('sim');window.scrollTo(0,0);rnd()}
+function meters(){var d=Math.max(-40,Math.min(0,S.d));
+function mt(ic,nm,v,mx,u){var p=Math.round(v/mx*100);return '<div class="m'+(p<30?' lo':'')+'"><span>'+ic+' '+nm+'</span><div class="tr"><i style="width:'+p+'%"></i></div><b class="n">'+v+u+'</b></div>'}
+$('ms').innerHTML=mt(LB[cl][0],LB[cl][1],S.o,60,'د')+mt(LB[cl][2],LB[cl][3],S.e,100,'٪')+mt(LB[cl][4],LB[cl][5],S.c,100,'٪')+'<div class="m"><span>'+LB[cl][6]+'</span><b class="n">'+String(S.d).replace('-',M)+' '+LB[cl][7]+'</b></div>';
+$('sub').style.top=(4+(-d)/40*74)+'%';
+$('rd').textContent='الموقف '+Math.min(S.r+1,5)+' من 5';$('sp').textContent='⭐ '+S.sc}
+function rnd(){var R=RS[S.r];meters();$('sx').innerHTML='<div class="alert"><b>'+R.t+'</b><br>'+R.x+'</div>';$('sf').innerHTML='';$('sb').classList.add('hide');
+$('sa').innerHTML='';R.c.forEach(function(c,k){var b=document.createElement('button');b.className='o';
+b.innerHTML=c[0]+' <small>· '+(c[1]>0?(cl?'ربح ':'صعود ')+c[1]+(cl?' مليون':' م'):c[1]<0?(cl?'خسارة ':'هبوط ')+(-c[1])+(cl?' مليون':' م'):(cl?'نفس الرصيد':'نفس العمق'))+'</small>';b.onclick=function(){pickC(k)};$('sa').appendChild(b)})}
+function pickC(k){var c=RS[S.r].c[k];$('sa').innerHTML='<button class="o ok" disabled>'+c[0]+'</button>';
+S.e=Math.max(0,S.e+c[2]);S.c=Math.max(0,Math.min(100,S.c+c[3]));S.o=Math.max(0,Math.min(60,S.o+c[4]));S.pd=c[1];meters();
+var r=S.d+c[1],w=[S.d-c[1],-r,r+2,r-2,S.d].filter(function(v,j,a){return v!==r&&a.indexOf(v)===j}).slice(0,2),op=sh([r].concat(w));
+var h='<div class="out">'+c[5]+'<div class="chips">'+dl(LB[cl][2],c[2])+dl(LB[cl][4],c[3])+dl(LB[cl][0],c[4])+'</div></div><div class="q">🧮 '+(cl?'راجع الحسابات: احسب الرصيد الجديد':'معايرة الأجهزة: احسب العمق الجديد')+'<br>'+m(f(S.d)+' + '+f(c[1])+' = ؟')+'</div><div id="co">';
+op.forEach(function(v){h+='<button class="o" data-v="'+v+'" onclick="cp('+v+',this)"><span class="n">'+String(v).replace('-',M)+'</span></button>'});
+$('sf').innerHTML=h+'</div>'}
+function cp(v,b){var r=S.d+S.pd,g=v===r;Array.prototype.forEach.call($('co').children,function(x){x.disabled=true;if(+x.dataset.v===r)x.classList.add('ok')});
+if(!g)b.classList.add('no');
+var msg=g?'<span class="good">✅ '+(cl?'حساب صح':'معايرة صح')+'! +15 نقطة</span>':'<span class="bad">❌ '+(cl?'حساب غلط':'قراءة غلط')+'! الصح '+m(f(S.d)+' + '+f(S.pd)+' = '+r)+(cl?' والثقة نزلت ١٠٪.':' والطاقم خسر ١٠٪ من سلامته.')+'</span>';
+if(g)S.sc+=15;else S.c=Math.max(0,S.c-10);
+S.d=Math.min(0,r);meters();$('sf').insertAdjacentHTML('beforeend','<div class="fb">'+msg+'</div>');
+var why=null;
+if(S.d>=0)S.end={w:1};else if(S.c<=0)S.end={w:0,y:LY[cl][0]};else if(S.e<=0)S.end={w:0,y:LY[cl][1]};else if(S.o<=0)S.end={w:0,y:LY[cl][2]};else if(S.r==4)S.end={w:0,y:LY[cl][3]};
+$('sb').textContent=S.end?'النتيجة':'الموقف التالي';$('sb').classList.remove('hide')}
+function sNext(){if(S.end)sFin();else{S.r++;rnd()}}
+function sFin(){var w=S.end.w,sc=Math.round((S.e+S.c+S.o/60*100)/3),p=S.sc+(w?50:0);tp[team]+=p;lp[cl]=Math.max(lp[cl],p);if(w)won[cl]=true;show('res');
+$('rb').textContent=w?(sc>=70?'🥇':sc>=45?'🥈':'🥉'):'💥';
+$('rt').textContent=w?(sc>=70?(cl?'مدير أسطوري! البنك اتنقذ':'قائد أسطوري! الطاقم وصل بأمان'):sc>=45?(cl?'مدير شاطر، البنك اتنقذ':'قبطان شاطر، نجحت المهمة'):'نجوت بالعافية، ولسه تقدر تتحسّن'):(cl?'البنك أفلس':'فشلت المهمة');
+$('rm').textContent=stu.name+' (رقم جلوس '+stu.seat+') · '+(w?(cl?'سدّدت الديون ورجّعت الرصيد للصفر بعد ':'وصّلت الغواصة للسطح بعد ')+(S.r+1)+' قرارات · تقييم الأداء '+sc+'٪':S.end.y)+' · '+p+' نقطة لـ'+T[team]+'.';
+$('rn').textContent=w?'المستوى التالي':'جرّب تاني'}
+var RB=[
+{t:'🏃 طابور سحب جماعي',x:'العملاء متزاحمين على الشبابيك وعايزين فلوسهم. الرصيد مديون بـ ٣٠ مليون!',c:[
+['افتح شبابيك إضافية',6,-15,0,-8,'خدمة أسرع، والعملاء اطمّنوا.'],
+['اعرض فايدة مغرية على الإيداع',12,-30,-20,-5,'فلوس دخلت بسرعة بس بتكلف البنك كتير.'],
+['اطلب منهم يرجعوا بكرة',-5,0,-15,-10,'العملاء اتضايقوا وسحبوا أكتر.']]},
+{t:'💻 عطل في السيستم',x:'الحسابات واقفة والمعاملات بتتأخر.',c:[
+['فعّل النظام الاحتياطي',5,-10,0,-7,'رجعت المعاملات الأساسية تشتغل.'],
+['استدعي فريق الصيانة الطارئ',9,-25,-5,-9,'اتصلّح بسرعة بس التكلفة عالية.'],
+['بيع أصول البنك بسرعة',10,-5,-10,-6,'سيولة فورية بس بخسارة في السمعة.']]},
+{t:'📉 انهيار سعر السهم',x:'المستثمرين بيبيعوا والسوق قلقان.',c:[
+['أعلن خطة إنقاذ واضحة',7,-15,0,-8,'الثقة رجعت واستعاد السهم جزء من قيمته.'],
+['اشترِ أسهم البنك بنفسك',3,-30,-5,-9,'الدعم أخد سيولة كتيرة.'],
+['اسكت واستنى السوق يهدى',-8,0,-10,-12,'الشائعات زادت والخسارة كبرت.']]},
+{t:'📞 مكالمة من البنك المركزي',x:'طالبين تقرير فوري عن وضع البنك.',c:[
+['اشرح الوضع بشفافية',0,-10,15,10,'اتكسبت ثقة، بس الرصيد لسه زي ما هو.'],
+['اطلب قرض طارئ',10,-20,-15,-6,'القرض نزل بس بشروط صعبة.'],
+['أجّل الرد',-3,5,-5,-8,'التأخير زوّد القلق.']]},
+{t:'📰 خبر مضلل في الإعلام',x:'جريدة نشرت إن البنك هيفلس!',c:[
+['اعمل مؤتمر صحفي وصحّح الخبر',8,-12,5,-8,'الخبر اتصحّح والعملاء اتطمّنوا.'],
+['ارفع قضية فورية',14,-35,-20,-4,'القضية ثبّتت الموقف بس استهلكت موارد ضخمة.'],
+['تجاهل الخبر',-4,0,0,-12,'الخبر انتشر وسحبوا فلوس كتير.']]}
+];
+function go(l){if(l<2)simStart(l);else if(l==2)gStart();else vStart()}
+function stopT(){clearInterval(TI)}
+function rs(w,p,b,t,msg){tp[team]+=p;lp[cl]=Math.max(lp[cl],p);if(w)won[cl]=true;S={end:{w:w}};mode='sim';show('res');$('rb').textContent=b;$('rt').textContent=t;$('rm').textContent=msg;$('rn').textContent=w?(cl<3?'المستوى التالي':'الرئيسية'):'جرّب تاني'}
+/* 🥇 مختبر الحرارة */
+var GT=[];
+function rr(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function bd(B){return B.map(function(R){return {t:R.t,x:R.x,c:R.c.map(function(c){var d=c[1],j=rr(-1,1);if(d>0)d=Math.max(1,d+j);else if(d<0)d=Math.min(-1,d+j);return [c[0],d,c[2],c[3],c[4],c[5]]})}})}
+function genG(){var r=[];while(r.length<5){var a=rr(-10,8),b=rr(-10,8),c=b-a;if(Math.abs(c)>=3&&Math.abs(c)<=12)r.push([a,b])}return r}
+function ln(a,r){var W=340,x=function(v){return 14+(Math.max(-20,Math.min(20,v))+20)*(W-28)/40},h='<svg viewBox="0 0 '+W+' 70" width="100%" style="direction:ltr"><line x1="14" x2="'+(W-14)+'" y1="40" y2="40" stroke="#E0D6F6" stroke-width="2"/>';
+for(var v=-20;v<=20;v+=5)h+='<line x1="'+x(v)+'" x2="'+x(v)+'" y1="35" y2="45" stroke="#E0D6F6"/><text x="'+x(v)+'" y="62" font-size="10" text-anchor="middle">'+String(v).replace('-',M)+'</text>';
+var p=x(a),t=x(r),c=r>=a?'#00F5D4':'#FF5376';
+return h+'<path d="M'+p+' 36 Q'+(p+t)/2+' 6 '+t+' 36" fill="none" stroke="'+c+'" stroke-width="3"/><circle cx="'+p+'" cy="40" r="5" fill="#E0D6F6"/><circle cx="'+t+'" cy="40" r="5" fill="'+c+'"/></svg>'}
+function gStart(){GT=genG();cl=2;mode='sim';stopT();G={i:0,l:3,p:0,ok:0,t:20};show('gx');window.scrollTo(0,0);gDraw()}
+function gh(){$('gp').innerHTML='⏱ <span class="n">'+G.t+'</span> · '+'❤️'.repeat(G.l)+' · ⭐ '+G.p}
+function gDraw(){var t=GT[G.i];G.t=20;$('gt').textContent='🥇 مختبر الحرارة · '+(G.i+1)+'/5';gh();
+$('gb').innerHTML='<div class="alert"><b>🌡️ تجربة خطيرة</b><br>الحرارة الحالية '+m(''+t[0])+'° والمطلوب '+m(''+t[1])+'°. اسحب المؤشر لاختيار التغيّر قبل ما الوقت يخلص!</div><div id="gl"></div><div class="q" id="gq" style="text-align:center"></div><input id="sl" type="range" min="-12" max="12" step="1" value="0" style="direction:ltr" oninput="gu()"><button id="gk" onclick="gc()">ثبّت القرار ✅</button><div class="fb" id="gf"></div>';
+gu();stopT();TI=setInterval(function(){G.t--;gh();if(G.t<=0)gc(true)},1000)}
+function gu(){var t=GT[G.i],c=+$('sl').value,r=t[0]+c;$('gq').innerHTML=m(f(t[0])+' + '+f(c)+' = '+r);$('gl').innerHTML=ln(t[0],r)}
+function gc(to){stopT();var t=GT[G.i],c=+$('sl').value,g=!to&&t[0]+c===t[1];$('sl').disabled=true;$('gk').classList.add('hide');
+if(g){G.ok++;G.p+=20+G.t}else G.l--;gh();
+$('gf').innerHTML=(g?'<span class="good">✅ ثبّتّ الحرارة! +'+(20+G.t)+' نقطة</span>':'<span class="bad">❌ '+(to?'الوقت خلص! ':'')+'الصح '+m(f(t[0])+' + '+f(t[1]-t[0])+' = '+t[1])+'</span>')+'<button onclick="gn()" style="margin-top:8px">'+(G.l<=0||G.i==4?'النتيجة':'التجربة التالية')+'</button>'}
+function gn(){if(G.l<=0)gEnd(false);else if(G.i==4)gEnd(true);else{G.i++;gDraw()}}
+function gEnd(w){var p=G.p+(w?50:0);rs(w,p,w?'🥇':'🔥',w?'مختبر الحرارة اتأمّن! 🥇':'التجربة انفجرت!',stu.name+' (رقم جلوس '+stu.seat+') · ثبّت '+G.ok+' من 5 تجارب · '+p+' نقطة لـ'+T[team]+'.')}
+/* 💎 فك الخزنة */
+var VT=[];
+function genV(){var o=[];for(var k=0;k<5;k++){var t,a,b;do{t=k?rr(-14,10):0;a=rr(-12,12);b=t-a}while((k&&!t)||!a||!b||a===b||Math.abs(b)>12);var ch=[a,b];while(ch.length<6){var x=rr(-12,12);if(x&&ch.indexOf(x)<0)ch.push(x)}o.push([t,ch])}return o}
+function vStart(){VT=genV();cl=3;mode='sim';stopT();V={i:0,a:0,p:0,s:[]};show('gx');window.scrollTo(0,0);vDraw()}
+function vh(){$('gp').innerHTML='🚨 <span class="n">'+V.a+'/3</span> · ⭐ '+V.p}
+function vDraw(){var t=VT[V.i];V.s=[];$('gt').textContent='💎 فك الخزنة · '+(V.i+1)+'/5';vh();
+$('gb').innerHTML='<div class="alert"><b>🔐 قفل رقم '+(V.i+1)+'</b><br>اختار رقمين مجموعهم بالظبط <b class="n">'+String(t[0]).replace('-',M)+'</b> عشان القفل يفتح. كل غلطة بترفع الإنذار 🚨</div><div id="vc" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div><div class="q" id="vq" style="text-align:center">اختار رقمين…</div><button id="gk" onclick="vc()">افتح القفل 🔓</button><div class="fb" id="gf"></div>';
+sh(t[1]).forEach(function(n){var b=document.createElement('button');b.className='o';b.style.textAlign='center';b.innerHTML='<span class="n">'+String(n).replace('-',M)+'</span>';b.onclick=function(){vt(b,n)};$('vc').appendChild(b)})}
+function vt(b,n){var k=-1;V.s.forEach(function(o,j){if(o.b===b)k=j});
+if(k>=0){V.s.splice(k,1);b.classList.remove('ok')}else if(V.s.length<2){V.s.push({b:b,n:n});b.classList.add('ok')}
+var s=V.s;$('vq').innerHTML=s.length==2?m(f(s[0].n)+' + '+f(s[1].n)+' = '+(s[0].n+s[1].n)):'اختار رقمين…'}
+function vdis(){Array.prototype.forEach.call($('vc').children,function(x){x.disabled=true});$('gk').classList.add('hide')}
+function vc(){var s=V.s,t=VT[V.i][0];if(s.length<2){$('gf').innerHTML='<span class="bad">اختار رقمين الأول</span>';return}
+if(s[0].n+s[1].n===t){V.p+=25;vdis();vh();$('gf').innerHTML='<span class="good">🔓 القفل فتح! +25 نقطة</span><button onclick="vn()" style="margin-top:8px">'+(V.i==4?'النتيجة':'القفل التالي')+'</button>'}
+else{V.a++;s.forEach(function(o){o.b.classList.remove('ok')});V.s=[];$('vq').textContent='اختار رقمين…';vh();
+$('gf').innerHTML='<span class="bad">❌ المجموع غلط! الإنذار اتزوّد 🚨</span>'+(V.a>=3?'<button onclick="vEnd(false)" style="margin-top:8px">النتيجة</button>':'');if(V.a>=3)vdis()}}
+function vn(){if(V.i==4)vEnd(true);else{V.i++;vDraw()}}
+function vEnd(w){var p=V.p+(w?50+(V.a==0?30:0):0);lp[3]=Math.max(lp[3],p);var tot=lp[0]+lp[1]+lp[2]+lp[3];
+rs(w,p,w?'💎':'🔒',w?'أنت الألماسي! فتحت الخزنة 💎':'الإنذار انطلق!',w?stu.name+' (رقم جلوس '+stu.seat+') · النتيجة النهائية: 🥉 '+lp[0]+' · 🥈 '+lp[1]+' · 🥇 '+lp[2]+' · 💎 '+lp[3]+' · المجموع '+tot+' نقطة · فريقك '+T[team]+': '+(tp[team]+p)+' نقطة.':stu.name+' · فتحت '+V.i+' من 5 أقفال · '+p+' نقطة لـ'+T[team]+'.')}
+show('gate');
+</script>
+</body>
+</html>
